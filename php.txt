@@ -1,0 +1,53 @@
+<?php
+    include "includes/header.php";
+    ?>
+
+
+
+
+
+<?php
+ //Check if user is logged-in or not
+ if (!isset($_SESSION["user_id"])) {
+ ?>
+    <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="modal" data-target="#signup-modal">
+            <i class="fas fa-user"></i>Signup
+        </a>
+    </li>
+    <div class="nav-vl"></div>
+    <li class="nav-item">
+    <a class="nav-link" href="#" data-toggle="modal" data-target="#login-modal">
+        <i class="fas fa-sign-in-alt"></i>Login
+     </a>
+     </li>
+     <?php
+          } else {
+                ?>
+                    <div class='nav-name'>
+                        Hi, <?php echo $_SESSION["full_name"] ?>
+                    </div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.php">
+                            <i class="fas fa-user"></i>Dashboard
+                        </a>
+                    </li>
+                    <div class="nav-vl"></div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="logout.php">
+                            <i class="fas fa-sign-out-alt"></i>Logout
+                        </a>
+                    </li>
+
+
+
+
+
+<div class="footer-city">
+    <a href="property_list.php?city=Delhi">PG in Delhi</a>
+</div>
+
+
+
+
+<form id="signup-form" class="form" role="form" method="post" action="api/signup_submit.php">
